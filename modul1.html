@@ -1,0 +1,64 @@
+<section id="modul-admisi">
+    <h2>Formulir Admisi Pasien Baru & Rawat Jalan</h2>
+    <p class="subtitle">Modul Entri Data Sosial Pasien dan Penjamin Kesehatan</p>
+    
+    <form id="form-admisi" onsubmit="simpanPasien(event)">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Nama Lengkap Pasien</label>
+                <input type="text" id="admisi-nama" required placeholder="Contoh: Tn. Sukardi">
+            </div>
+            <div class="form-group">
+                <label>NIK (16 Digit)</label>
+                <input type="text" id="admisi-nik" maxlength="16" required placeholder="Masukkan 16 digit angka" onkeypress="return hanyaAngka(event)">
+            </div>
+            <div class="form-group">
+                <label>Tanggal Lahir</label>
+                <input type="date" id="admisi-tgllahir" required onchange="hitungUsiaOtomatis()">
+            </div>
+            <div class="form-group">
+                <label>Jenis Kelamin</label>
+                <select id="admisi-jk">
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Jenis Penjamin / Asuransi</label>
+                <select id="admisi-penjamin">
+                    <option value="JKN / BPJS Kesehatan">JKN / BPJS Kesehatan</option>
+                    <option value="Umum / Mandiri">Umum / Mandiri</option>
+                    <option value="Asuransi Swasta">Asuransi Swasta</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Tujuan Klinik Spesialis</label>
+                <select id="admisi-klinik">
+                    <option value="Klinik Penyakit Dalam (Digestive)">Klinik Penyakit Dalam (Digestive)</option>
+                    <option value="Klinik Anak">Klinik Anak</option>
+                    <option value="Klinik Jantung">Klinik Jantung</option>
+                </select>
+            </div>
+        </div>
+        <div class="live-calc">
+            Usia Terhitung Live: <span id="live-usia">0</span> Tahun
+        </div>
+        <button type="submit" class="btn-primary">Daftarkan & Generate Nomor RM</button>
+    </form>
+
+    <div class="table-container">
+        <h3>Antrean Elektronik Master Pasien Aktif</h3>
+        <table id="tabel-antrean">
+            <thead>
+                <tr>
+                    <th>No. RM</th>
+                    <th>Nama Pasien</th>
+                    <th>Usia / JK</th>
+                    <th>Penjamin</th>
+                    <th>Alur Pelayanan</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</section>

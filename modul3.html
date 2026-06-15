@@ -1,0 +1,49 @@
+<section id="modul-koding">
+    <h2>Unit Koding (ICD-10 Workstation)</h2>
+    
+    <div class="form-group" style="margin-bottom: 20px;">
+        <label for="koding-pilih-pasien" style="font-weight: 600; display: block; margin-bottom: 8px;">Pilih Pasien untuk Dikoding:</label>
+        <select id="koding-pilih-pasien" onchange="tampilkanResumeKoding()" 
+                style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff; outline: none; font-size: 14px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+            <option value="">-- Pilih Nomor RM Pasien --</option>
+        </select>
+    </div>
+
+    <div id="detail-koding-area" style="display:none;">
+        <div class="resume-box" style="background-color: #f8fafc; border-left: 4px solid #3b82f6; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <strong style="color: #1e293b;">Resume Diagnosis Kerja Dokter (Asesmen):</strong>
+            <p id="resume-asesmen-dokter" style="margin: 5px 0 0 0; color: #475569;">-</p>
+        </div>
+
+        <div id="miscoding-alert" class="alert-box-red" style="display:none; background-color: #fef2f2; border: 1px solid #fee2e2; color: #dc2626; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 14px;">
+            <strong>⚠️ CDSS MISCODING ALERT:</strong> Urutan prioritas salah! Kondisi pencernaan visceral akut berat (seperti Appendicitis) tidak boleh dikalahkan oleh kondisi ringan (Gastritis/GERD).
+        </div>
+
+        <form id="form-koding" onsubmit="simpanKoding(event)">
+            <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 10px;">
+                <div class="form-group">
+                    <label style="font-weight: 500; display: block; margin-bottom: 6px;">Kode ICD-10 Utama (Kondisi Utama)</label>
+                    <input type="text" id="icd-utama" required placeholder="Contoh: K35 (Appendicitis)" oninput="cekMiscodingCDSS()"
+                           style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #f3f4f6; outline: none; font-size: 14px;">
+                </div>
+                
+                <div class="form-group" style="display: flex; flex-direction: column; gap: 10px;">
+                    <label style="font-weight: 500; display: block; margin-bottom: -4px;">Kode ICD-10 Sekunder</label>
+                    <input type="text" id="icd-sekunder" placeholder="Contoh: K29 (Gastritis)" oninput="cekMiscodingCDSS()"
+                           style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #f3f4f6; outline: none; font-size: 14px;">
+                    
+                    <div id="kontainer-sekunder-tambahan" style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+                        </div>
+                </div>
+            </div>
+
+            <div style="margin: 10px 0 20px 0;">
+                <button type="button" class="btn-small" onclick="tambahKolomSekunder()" style="background-color: #22c55e; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 6px; font-size: 13px;">
+                    ➕ Tambah Diagnosis Sekunder
+                </button>
+            </div>
+
+            <button type="submit" class="btn-primary">Validasi & Kunci Kode ICD-10</button>
+        </form>
+    </div>
+</section>

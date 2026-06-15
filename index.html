@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYMPHONY SIMRS v2.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+    <div class="logo-area">
+        <div class="logo-placeholder" style="background-color: #ffffff; padding: 4px 14px; border-radius: 30px; display: inline-flex; align-items: center; justify-content: center; height: 36px; box-sizing: border-box;">
+            <img src="logoesgul.png" alt="Logo Universitas Esa Unggul" style="height: 100%; width: auto; object-fit: contain;">
+    </div>
+        <h1>SYMPHONY SIMRS v2.0</h1>
+    </div>
+    <div class="status-area">
+        <span class="status-badge">● Server Aktif</span>
+        <span class="user-badge" id="user-badge">User: Guest</span>
+        <button class="btn-primary" id="logout-button" onclick="logout()" style="display:none; margin-left:12px;">Logout</button>
+    </div>
+</header>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="menu-group">MODUL PELAYANAN</div>
+            <button class="menu-item active" onclick="muatModul('modul1.html', this)">Loket Admisi (Pendaftaran)</button>
+            <button class="menu-item" onclick="muatModul('modul2.html', this)">Workstation Klinis (SOAP)</button>
+            <button class="menu-item" onclick="muatModul('modul3.html', this)">Unit Koding (ICD-10)</button>
+            
+            <div class="menu-group">MODUL REKAM MEDIS & MUTU</div>
+            <button class="menu-item" onclick="muatModul('modul4.html', this)">Pelacakan Berkas Hybrid</button>
+            <button class="menu-item" onclick="muatModul('modul5.html', this)">Dasbor Direktur & Epid (Bios)</button>
+            <button class="menu-item" onclick="muatModul('modul6.html', this)">Audit Trail Sistem</button>
+        </aside>
+
+        <main class="content-area" id="content-placeholder">
+            </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

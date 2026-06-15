@@ -1,0 +1,36 @@
+<section id="modul-klinis">
+    <h2>Workstation Klinis (SOAP / CPPT)</h2>
+    <p class="subtitle">Pilih pasien dari antrean terlebih dahulu untuk membuka kunci formulir.</p>
+    
+    <div class="form-group">
+        <label>Pilih Pasien Aktif:</label>
+        <select id="klinis-pilih-pasien" onchange="bukaKunciSOAP()">
+            <option value="">-- Pilih Nomor RM Pasien --</option>
+        </select>
+    </div>
+
+    <div id="wrapper-soap" class="locked">
+        <div class="lock-overlay" id="lock-overlay">🔒 Formulir Terkunci Keamanan (Pilih Pasien Terlebih Dahulu)</div>
+        <form id="form-soap" onsubmit="simpanSOAP(event)">
+            <h3>Tanda-Tanda Vital</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Tekanan Darah (mmHg)</label>
+                    <div style="display:flex; gap:8px;">
+                        <input type="text" id="soap-tensi-systole" placeholder="Sistole (mmHg)" style="flex:1;">
+                        <input type="text" id="soap-tensi-diastole" placeholder="Diastole (mmHg)" style="flex:1;">
+                    </div>
+                </div>
+                <div class="form-group"><label>Nadi (x/menit)</label><input type="text" id="soap-nadi" placeholder="80"></div>
+                <div class="form-group"><label>Suhu (°C)</label><input type="text" id="soap-suhu" placeholder="36.5"></div>
+            </div>
+            <h3>Narasi Pelayanan Terintegrasi</h3>
+            <div id="soap-message" style="margin-bottom:10px;color:#dc2626;display:none;"></div>
+            <div class="form-group"><label>S (Subjektif) - Keluhan Pasien</label><textarea id="soap-s" rows="2"></textarea></div>
+            <div class="form-group"><label>O (Objektif) - Pemeriksaan Fisik</label><textarea id="soap-o" rows="2"></textarea></div>
+            <div class="form-group"><label>A (Asesmen) - Diagnosis Kerja Dokter</label><textarea id="soap-a" rows="2"></textarea></div>
+            <div class="form-group"><label>P (Plan) - Rencana Terapi / Tindakan</label><textarea id="soap-p" rows="2"></textarea></div>
+            <button type="submit" id="soap-submit" class="btn-primary" disabled>Simpan Berkas SOAP Klinis</button>
+        </form>
+    </div>
+</section>
